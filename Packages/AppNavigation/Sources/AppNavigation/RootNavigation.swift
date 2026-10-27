@@ -172,6 +172,40 @@ public class RootNavigation {
     /// nothing, and renders nothing) with no way back and no explanation.
     public private(set) var detailCalendarID: Int64?
 
+    /// The persisted-vibe editor, when the detail column is showing it instead of a calendar.
+    ///
+    /// A flag beside `vibeEditorID` rather than an id alone, because "a new vibe" is a real
+    /// destination and has no id yet. `nil` id with `false` means no editor; `nil` id with `true`
+    /// means the editor is open for a vibe that will be created on its first write.
+    ///
+    /// It is detail-column state for the same reason `detailCalendarID` is: the settings screen
+    /// lives in the content column, so on iPad the editor belongs in the column beside it, and on
+    /// iPhone setting `preferredCompactColumn = .detail` is what makes that read as a push.
+    /// Presenting it as a sheet would put it over the settings screen on both platforms and
+    /// contradict the split view's own grammar.
+    public private(set) var isVibeEditorPresented = false
+
+    /// The row the editor was opened for, or `nil` for a new vibe.
+    public private(set) var vibeEditorID: Int64?
+
+    /// Opens the persisted-vibe editor in the detail column.
+    ///
+    /// Deliberately does not clear `detailCalendarID`: the calendar is not gone, the detail column
+    /// is simply showing something else. Closing the editor (or opening a calendar) brings the
+    /// calendar back, which is what the user asked for when they opened the calendar in the first
+    /// place.
+    public func showVibeEditor(vibeID: Int64? = nil) {
+        vibeEditorID = vibeID
+        isVibeEditorPresented = true
+        preferredCompactColumn = .detail
+    }
+
+    /// Closes the editor and returns the detail column to whatever it was showing.
+    public func closeVibeEditor() {
+        isVibeEditorPresented = false
+        vibeEditorID = nil
+    }
+
     /// Gates leaving the current calendar, installed by whoever owns unsaved work.
     ///
     /// `RootNavigation` cannot know whether a write is in flight or has failed — that state
@@ -350,6 +384,10 @@ public class RootNavigation {
             if toRoot {
                 popToRoot()
             }
+            // Opening a calendar replaces what the detail column was showing. The vibe editor is
+            // not a calendar and is not tied to one, but leaving it up would mean the user asked
+            // for a calendar and got the editor — so it closes with any other detail content.
+            closeVibeEditor()
             // Told *before* the state changes, not from an `onChange` on the view that observes
             // it. An observer runs after the render that acted on the new value, so whatever it
             // feeds is one frame stale — and the app root injects the current calendar's store

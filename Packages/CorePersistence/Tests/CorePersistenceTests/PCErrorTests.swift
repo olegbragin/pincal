@@ -32,7 +32,9 @@ struct PCErrorTests {
     /// is silent: `String(describing:)` on a type with a custom description could return empty.
     @Test("Every StorageError case produces a non-empty message", arguments: [
         StorageError.batchMissing(id: 1),
-        StorageError.calendarMissing(id: 1)
+        StorageError.calendarMissing(id: 1),
+        StorageError.vibeMissing(id: 1),
+        StorageError.vibeColorMissing(id: 1)
     ])
     func storageErrorsProduceMessages(error: StorageError) {
         #expect(!error.pcRecord().message.isEmpty)

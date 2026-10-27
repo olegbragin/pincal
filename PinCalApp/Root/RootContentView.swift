@@ -186,7 +186,7 @@ struct RootContentView: View {
                 undoWindowDuration: PCAppSession.makeUndoWindowDuration()
             )
         case .settings:
-            SettingsView()
+            SettingsView(onOpenVibeEditor: { navigation.showVibeEditor() })
         case .diagnostics:
             // Reachable only through the gated sidebar row. This still has to render something for
             // the route to be total, and a deep link that got here without the gate is treated as

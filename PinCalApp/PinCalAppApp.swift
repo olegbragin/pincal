@@ -7,6 +7,7 @@ import CorePersistence
 import DSKit
 import SettingsFeature
 import SingleCalendarFeature
+import VibeEditorFeature
 
 @main
 struct PinCalAppApp: App {
@@ -31,6 +32,13 @@ struct PinCalAppApp: App {
     /// `@AppStorage`; neither needs a model handed down from here, and the model is `internal` to
     /// `SettingsFeature` so that stays true.
     private let settingsStore: any SettingsPersisting
+    /// Persisted vibes, as `VibeEditorFeature` declares them.
+    ///
+    /// The same `ObjectBoxCalendarStorage` the repository is built on — ObjectBox allows one
+    /// `Store` per directory, so this cannot be a second store. Held here so the injection is a
+    /// stored value, and used once at launch to seed the static themes before any screen asks for
+    /// a vibe.
+    private let vibeStore: any VibePersisting
     /// Where failures go.
     ///
     /// Held but **not yet injected** — nothing calls it yet. Recording is the next piece of work,
@@ -72,10 +80,12 @@ struct PinCalAppApp: App {
         // have to be built from the same one.
         let repository: any CalendarRepository
         let errorReporter: any PCErrorReporting
+        let vibeStore: any VibePersisting
         do {
             let stack = try CalendarRepositoryFactory.makeDefault()
             repository = stack.repository
             errorReporter = stack.reporter
+            vibeStore = stack.vibeStore
         } catch {
             // Logged before trapping: `fatalError` output reaches the device console but not
             // anywhere a person reads it.
@@ -89,6 +99,7 @@ struct PinCalAppApp: App {
         let store = CalendarStore(cache: cache)
         self.managing = store
         self.errorReporter = errorReporter
+        self.vibeStore = vibeStore
         // Injected once, here, rather than constructed at each site: a second recorder would mean
         // a second thing that looks like the reporter and may not be it.
         self.errorRecorder = PCErrorRecorder(reporter: errorReporter)
@@ -130,6 +141,24 @@ struct PinCalAppApp: App {
                 columnCountResolver: columnCountResolver
             )
         )
+
+        // Seed the persisted vibes once, from the static themes the app ships with.
+        //
+        // Started rather than awaited: `App.init` cannot suspend, and blocking the first frame on a
+        // handful of inserts would only delay launch. `seedIfNeeded` is guarded by "the store has
+        // no vibes", so every launch after the first is a no-op.
+        //
+        // A failure is logged and dropped rather than trapped. The editor is still usable with an
+        // empty list, and refusing to launch because a seed did not land would trade a missing
+        // default theme for an app that will not start.
+        Task {
+            do {
+                try await VibeMigration.seedIfNeeded(into: vibeStore)
+            } catch {
+                Logger(subsystem: "com.crucialsoftware.PinCalApp", category: "vibes")
+                    .error("Could not seed vibes: \(String(describing: error), privacy: .public)")
+            }
+        }
     }
 
     var body: some Scene {
@@ -139,6 +168,7 @@ struct PinCalAppApp: App {
                 .environment(\.calendarCache, cache)
                 .environment(\.calendarManaging, managing)
                 .environment(\.settingsPersisting, settingsStore)
+                .environment(\.vibePersisting, vibeStore)
                 .environment(\.pcErrorRecorder, errorRecorder)
                 .environment(\.pcErrorReporting, errorReporter)
                 // No localization injection, because there is nothing to inject: every string in

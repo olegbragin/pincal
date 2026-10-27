@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:733612980013388544",
-      "lastPropertyId": "5:642319787537174272",
+      "lastPropertyId": "6:8528779577408336640",
       "name": "PPCalendar",
       "properties": [
         {
@@ -33,6 +33,11 @@
           "id": "5:642319787537174272",
           "name": "isArchived",
           "type": 1
+        },
+        {
+          "id": "6:8528779577408336640",
+          "name": "vibeId",
+          "type": 6
         }
       ],
       "relations": [
@@ -151,9 +156,77 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "5:4471879944718657792",
+      "lastPropertyId": "3:5638572755965229312",
+      "name": "PPVibe",
+      "properties": [
+        {
+          "id": "1:5521190160533163776",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:5711227448258508288",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:5638572755965229312",
+          "name": "isFavorite",
+          "type": 1
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "6:4831939102169494016",
+      "lastPropertyId": "7:8657321798148702464",
+      "name": "PPVibeColor",
+      "properties": [
+        {
+          "id": "1:4191236363115349248",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:355687962240257024",
+          "name": "vibeId",
+          "type": 6
+        },
+        {
+          "id": "3:6142591071156640512",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "4:1016931728412218880",
+          "name": "role",
+          "type": 6
+        },
+        {
+          "id": "5:4325810309450649600",
+          "name": "type",
+          "type": 6
+        },
+        {
+          "id": "6:1863999856807704064",
+          "name": "value",
+          "type": 23
+        },
+        {
+          "id": "7:8657321798148702464",
+          "name": "alpha",
+          "type": 6
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "4:7842760028027684864",
+  "lastEntityId": "6:4831939102169494016",
   "lastIndexId": "0:0",
   "lastRelationId": "3:1313922441448171264",
   "lastSequenceId": "0:0",

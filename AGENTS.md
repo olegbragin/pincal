@@ -4,6 +4,16 @@ Working notes for coding agents on this repository. Deliberately short: this fil
 to work here**, not what the architecture is. The reasoning lives in doc comments next to the
 code, where it can't go stale, and `TEST_BASELINE.md` holds the project's history.
 
+## Team
+
+The agent team is defined in `TEAM.md` in this folder. Treat it as the source of truth for the
+roster: agent names, roles, and models. Whenever `TEAM.md` changes, update the matching files in
+`../.opencode/agents/` (`lead.md`, `planner.md`, `builder.md`, `reviewer.md`, `tester.md`) so
+their `description`, `model`, `mode`, and body stay in sync — and keep `TEAM.md` updated when an
+agent file changes. Do not let the doc and the runtime agents drift.
+
+**Error reporting:** Server/infrastructure errors (HTTP 5xx/429, OpenCode server errors, MCP `didError`/tool failures) must be reported verbatim up the chain (specialist → lead → user), with at most one retry if safe; after 5 errors any team member switches to another available free model via the lead (see `TEAM.md` § Error reporting). This policy must stay in sync with the agent files.
+
 ## Layout
 
 Paths below are relative to this file, which is the repository root.

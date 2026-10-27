@@ -31,10 +31,11 @@ extension PPCalendar: ObjectBox.EntityInspectable {
         try entityBuilder.addProperty(name: "year", type: PropertyType.long, id: 3, uid: 1936306707119382272)
         try entityBuilder.addProperty(name: "numberOfColumns", type: PropertyType.long, id: 4, uid: 2411535501137855488)
         try entityBuilder.addProperty(name: "isArchived", type: PropertyType.bool, id: 5, uid: 642319787537174272)
+        try entityBuilder.addProperty(name: "vibeId", type: PropertyType.long, id: 6, uid: 8528779577408336640)
         try entityBuilder.addToManyRelation(id: 3, uid: 1313922441448171264,
                                             targetId: 3, targetUid: 5085436393158582016)
 
-        try entityBuilder.lastProperty(id: 5, uid: 642319787537174272)
+        try entityBuilder.lastProperty(id: 6, uid: 8528779577408336640)
     }
 }
 
@@ -69,6 +70,12 @@ extension PPCalendar {
     ///
     ///     box.query { PPCalendar.isArchived == true }
     internal static var isArchived: Property<PPCalendar, Bool, Void> { return Property<PPCalendar, Bool, Void>(propertyId: 5, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPCalendar.vibeId > 1234 }
+    internal static var vibeId: Property<PPCalendar, Int64, Void> { return Property<PPCalendar, Int64, Void>(propertyId: 6, isPrimaryKey: false) }
     /// Use `PPCalendar.events` to refer to this ToMany relation property in queries,
     /// like when using `QueryBuilder.and(property:, conditions:)`.
 
@@ -126,6 +133,14 @@ extension ObjectBox.Property where E == PPCalendar {
 
     internal static var isArchived: Property<PPCalendar, Bool, Void> { return Property<PPCalendar, Bool, Void>(propertyId: 5, isPrimaryKey: false) }
 
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .vibeId > 1234 }
+
+    internal static var vibeId: Property<PPCalendar, Int64, Void> { return Property<PPCalendar, Int64, Void>(propertyId: 6, isPrimaryKey: false) }
+
     /// Use `.events` to refer to this ToMany relation property in queries, like when using
     /// `QueryBuilder.and(property:, conditions:)`.
 
@@ -164,6 +179,7 @@ internal final class PPCalendarBinding: ObjectBox.EntityBinding, Sendable {
         propertyCollector.collect(entity.year, at: 2 + 2 * 3)
         propertyCollector.collect(entity.numberOfColumns, at: 2 + 2 * 4)
         propertyCollector.collect(entity.isArchived, at: 2 + 2 * 5)
+        propertyCollector.collect(entity.vibeId, at: 2 + 2 * 6)
         propertyCollector.collect(dataOffset: propertyOffset_name, at: 2 + 2 * 2)
     }
 
@@ -197,6 +213,7 @@ internal final class PPCalendarBinding: ObjectBox.EntityBinding, Sendable {
         entity.year = entityReader.read(at: 2 + 2 * 3)
         entity.numberOfColumns = entityReader.read(at: 2 + 2 * 4)
         entity.isArchived = entityReader.read(at: 2 + 2 * 5)
+        entity.vibeId = entityReader.read(at: 2 + 2 * 6)
 
         entity.events = ToMany<PPEvent>.backlink(
             sourceBox: store.box(for: ToMany<PPEvent>.ReferencedType.self),
@@ -735,6 +752,311 @@ internal final class PPEventBatchBinding: ObjectBox.EntityBinding, Sendable {
 }
 
 
+
+extension PPVibe: ObjectBox.__EntityRelatable {
+    internal typealias EntityType = PPVibe
+
+    internal var _id: EntityId<PPVibe> {
+        return EntityId<PPVibe>(self.id.value)
+    }
+}
+
+extension PPVibe: ObjectBox.EntityInspectable {
+    internal typealias EntityBindingType = PPVibeBinding
+
+    /// Generated metadata used by ObjectBox to persist the entity.
+    internal static let entityInfo = ObjectBox.EntityInfo(name: "PPVibe", id: 5)
+
+    internal static let entityBinding = EntityBindingType()
+
+    fileprivate static func buildEntity(modelBuilder: ObjectBox.ModelBuilder) throws {
+        let entityBuilder = try modelBuilder.entityBuilder(for: PPVibe.self, id: 5, uid: 4471879944718657792)
+        try entityBuilder.addProperty(name: "id", type: PropertyType.long, flags: [.id], id: 1, uid: 5521190160533163776)
+        try entityBuilder.addProperty(name: "name", type: PropertyType.string, id: 2, uid: 5711227448258508288)
+        try entityBuilder.addProperty(name: "isFavorite", type: PropertyType.bool, id: 3, uid: 5638572755965229312)
+
+        try entityBuilder.lastProperty(id: 3, uid: 5638572755965229312)
+    }
+}
+
+extension PPVibe {
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibe.id == myId }
+    internal static var id: Property<PPVibe, Id, Id> { return Property<PPVibe, Id, Id>(propertyId: 1, isPrimaryKey: true) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibe.name.startsWith("X") }
+    internal static var name: Property<PPVibe, String, Void> { return Property<PPVibe, String, Void>(propertyId: 2, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibe.isFavorite == true }
+    internal static var isFavorite: Property<PPVibe, Bool, Void> { return Property<PPVibe, Bool, Void>(propertyId: 3, isPrimaryKey: false) }
+
+    fileprivate func __setId(identifier: ObjectBox.Id) {
+        self.id = Id(identifier)
+    }
+}
+
+extension ObjectBox.Property where E == PPVibe {
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .id == myId }
+
+    internal static var id: Property<PPVibe, Id, Id> { return Property<PPVibe, Id, Id>(propertyId: 1, isPrimaryKey: true) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .name.startsWith("X") }
+
+    internal static var name: Property<PPVibe, String, Void> { return Property<PPVibe, String, Void>(propertyId: 2, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .isFavorite == true }
+
+    internal static var isFavorite: Property<PPVibe, Bool, Void> { return Property<PPVibe, Bool, Void>(propertyId: 3, isPrimaryKey: false) }
+
+}
+
+
+/// Generated service type to handle persisting and reading entity data. Exposed through `PPVibe.EntityBindingType`.
+internal final class PPVibeBinding: ObjectBox.EntityBinding, Sendable {
+    internal typealias EntityType = PPVibe
+    internal typealias IdType = Id
+
+    internal required init() {}
+
+    internal func generatorBindingVersion() -> Int { 1 }
+
+    internal func setEntityIdUnlessStruct(of entity: EntityType, to entityId: ObjectBox.Id) {
+        entity.__setId(identifier: entityId)
+    }
+
+    internal func entityId(of entity: EntityType) -> ObjectBox.Id {
+        return entity.id.value
+    }
+
+    internal func collect(fromEntity entity: EntityType, id: ObjectBox.Id,
+                                  propertyCollector: ObjectBox.FlatBufferBuilder, store: ObjectBox.Store) throws {
+        let propertyOffset_name = propertyCollector.prepare(string: entity.name)
+
+        propertyCollector.collect(id, at: 2 + 2 * 1)
+        propertyCollector.collect(entity.isFavorite, at: 2 + 2 * 3)
+        propertyCollector.collect(dataOffset: propertyOffset_name, at: 2 + 2 * 2)
+    }
+
+    internal func createEntity(entityReader: ObjectBox.FlatBufferReader, store: ObjectBox.Store) -> EntityType {
+        let entity = PPVibe()
+
+        entity.id = entityReader.read(at: 2 + 2 * 1)
+        entity.name = entityReader.read(at: 2 + 2 * 2)
+        entity.isFavorite = entityReader.read(at: 2 + 2 * 3)
+
+        return entity
+    }
+}
+
+
+
+extension PPVibeColor: ObjectBox.__EntityRelatable {
+    internal typealias EntityType = PPVibeColor
+
+    internal var _id: EntityId<PPVibeColor> {
+        return EntityId<PPVibeColor>(self.id.value)
+    }
+}
+
+extension PPVibeColor: ObjectBox.EntityInspectable {
+    internal typealias EntityBindingType = PPVibeColorBinding
+
+    /// Generated metadata used by ObjectBox to persist the entity.
+    internal static let entityInfo = ObjectBox.EntityInfo(name: "PPVibeColor", id: 6)
+
+    internal static let entityBinding = EntityBindingType()
+
+    fileprivate static func buildEntity(modelBuilder: ObjectBox.ModelBuilder) throws {
+        let entityBuilder = try modelBuilder.entityBuilder(for: PPVibeColor.self, id: 6, uid: 4831939102169494016)
+        try entityBuilder.addProperty(name: "id", type: PropertyType.long, flags: [.id], id: 1, uid: 4191236363115349248)
+        try entityBuilder.addProperty(name: "vibeId", type: PropertyType.long, id: 2, uid: 355687962240257024)
+        try entityBuilder.addProperty(name: "name", type: PropertyType.string, id: 3, uid: 6142591071156640512)
+        try entityBuilder.addProperty(name: "role", type: PropertyType.long, id: 4, uid: 1016931728412218880)
+        try entityBuilder.addProperty(name: "type", type: PropertyType.long, id: 5, uid: 4325810309450649600)
+        try entityBuilder.addProperty(name: "value", type: PropertyType.byteVector, id: 6, uid: 1863999856807704064)
+        try entityBuilder.addProperty(name: "alpha", type: PropertyType.long, id: 7, uid: 8657321798148702464)
+
+        try entityBuilder.lastProperty(id: 7, uid: 8657321798148702464)
+    }
+}
+
+extension PPVibeColor {
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.id == myId }
+    internal static var id: Property<PPVibeColor, Id, Id> { return Property<PPVibeColor, Id, Id>(propertyId: 1, isPrimaryKey: true) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.vibeId > 1234 }
+    internal static var vibeId: Property<PPVibeColor, Int64, Void> { return Property<PPVibeColor, Int64, Void>(propertyId: 2, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.name.startsWith("X") }
+    internal static var name: Property<PPVibeColor, String, Void> { return Property<PPVibeColor, String, Void>(propertyId: 3, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.role > 1234 }
+    internal static var role: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 4, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.type > 1234 }
+    internal static var type: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 5, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.value > 1234 }
+    internal static var value: Property<PPVibeColor, Data, Void> { return Property<PPVibeColor, Data, Void>(propertyId: 6, isPrimaryKey: false) }
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { PPVibeColor.alpha > 1234 }
+    internal static var alpha: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 7, isPrimaryKey: false) }
+
+    fileprivate func __setId(identifier: ObjectBox.Id) {
+        self.id = Id(identifier)
+    }
+}
+
+extension ObjectBox.Property where E == PPVibeColor {
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .id == myId }
+
+    internal static var id: Property<PPVibeColor, Id, Id> { return Property<PPVibeColor, Id, Id>(propertyId: 1, isPrimaryKey: true) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .vibeId > 1234 }
+
+    internal static var vibeId: Property<PPVibeColor, Int64, Void> { return Property<PPVibeColor, Int64, Void>(propertyId: 2, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .name.startsWith("X") }
+
+    internal static var name: Property<PPVibeColor, String, Void> { return Property<PPVibeColor, String, Void>(propertyId: 3, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .role > 1234 }
+
+    internal static var role: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 4, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .type > 1234 }
+
+    internal static var type: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 5, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .value > 1234 }
+
+    internal static var value: Property<PPVibeColor, Data, Void> { return Property<PPVibeColor, Data, Void>(propertyId: 6, isPrimaryKey: false) }
+
+    /// Generated entity property information.
+    ///
+    /// You may want to use this in queries to specify fetch conditions, for example:
+    ///
+    ///     box.query { .alpha > 1234 }
+
+    internal static var alpha: Property<PPVibeColor, Int, Void> { return Property<PPVibeColor, Int, Void>(propertyId: 7, isPrimaryKey: false) }
+
+}
+
+
+/// Generated service type to handle persisting and reading entity data. Exposed through `PPVibeColor.EntityBindingType`.
+internal final class PPVibeColorBinding: ObjectBox.EntityBinding, Sendable {
+    internal typealias EntityType = PPVibeColor
+    internal typealias IdType = Id
+
+    internal required init() {}
+
+    internal func generatorBindingVersion() -> Int { 1 }
+
+    internal func setEntityIdUnlessStruct(of entity: EntityType, to entityId: ObjectBox.Id) {
+        entity.__setId(identifier: entityId)
+    }
+
+    internal func entityId(of entity: EntityType) -> ObjectBox.Id {
+        return entity.id.value
+    }
+
+    internal func collect(fromEntity entity: EntityType, id: ObjectBox.Id,
+                                  propertyCollector: ObjectBox.FlatBufferBuilder, store: ObjectBox.Store) throws {
+        let propertyOffset_name = propertyCollector.prepare(string: entity.name)
+        let propertyOffset_value = propertyCollector.prepare(bytes: entity.value)
+
+        propertyCollector.collect(id, at: 2 + 2 * 1)
+        propertyCollector.collect(entity.vibeId, at: 2 + 2 * 2)
+        propertyCollector.collect(entity.role, at: 2 + 2 * 4)
+        propertyCollector.collect(entity.type, at: 2 + 2 * 5)
+        propertyCollector.collect(entity.alpha, at: 2 + 2 * 7)
+        propertyCollector.collect(dataOffset: propertyOffset_name, at: 2 + 2 * 3)
+        propertyCollector.collect(dataOffset: propertyOffset_value, at: 2 + 2 * 6)
+    }
+
+    internal func createEntity(entityReader: ObjectBox.FlatBufferReader, store: ObjectBox.Store) -> EntityType {
+        let entity = PPVibeColor()
+
+        entity.id = entityReader.read(at: 2 + 2 * 1)
+        entity.vibeId = entityReader.read(at: 2 + 2 * 2)
+        entity.name = entityReader.read(at: 2 + 2 * 3)
+        entity.role = entityReader.read(at: 2 + 2 * 4)
+        entity.type = entityReader.read(at: 2 + 2 * 5)
+        entity.value = entityReader.read(at: 2 + 2 * 6)
+        entity.alpha = entityReader.read(at: 2 + 2 * 7)
+
+        return entity
+    }
+}
+
+
 /// Helper function that allows calling Enum(rawValue: value) with a nil value, which will return nil.
 fileprivate func optConstruct<T: RawRepresentable>(_ type: T.Type, rawValue: T.RawValue?) -> T? {
     guard let rawValue = rawValue else { return nil }
@@ -749,7 +1071,9 @@ fileprivate func cModel() throws -> OpaquePointer {
     try PPErrorEntry.buildEntity(modelBuilder: modelBuilder)
     try PPEvent.buildEntity(modelBuilder: modelBuilder)
     try PPEventBatch.buildEntity(modelBuilder: modelBuilder)
-    modelBuilder.lastEntity(id: 4, uid: 7842760028027684864)
+    try PPVibe.buildEntity(modelBuilder: modelBuilder)
+    try PPVibeColor.buildEntity(modelBuilder: modelBuilder)
+    modelBuilder.lastEntity(id: 6, uid: 4831939102169494016)
     modelBuilder.lastRelation(id: 3, uid: 1313922441448171264)
     return modelBuilder.finish()
 }

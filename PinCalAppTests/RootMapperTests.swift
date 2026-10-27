@@ -162,6 +162,7 @@ struct RootMapperTests {
             year: 2026,
             numberOfColumns: 6,
             isArchived: true,
+            vibeId: 11,
             eventBatches: [EventBatchDataSource(name: "B", events: [EventDataSource(name: "A", date: day, color: "eventColorOption1")])]
         )
 
@@ -172,5 +173,8 @@ struct RootMapperTests {
         #expect(calendar.year == 2026)
         #expect(calendar.numberOfColumns == 6)
         #expect(calendar.isArchived)
+        // The vibe is carried as an id and not resolved: the mapping is pure, and the colors
+        // belong to `VibePersisting` on the screen that needs them.
+        #expect(calendar.vibeId == 11)
     }
 }

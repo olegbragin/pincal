@@ -17,9 +17,10 @@ import Foundation
 ///
 /// That user is `CalendarListFeature`, which is the calendar-management screen: it
 /// lists calendars, renames one, archives one, restores one, deletes one. It reads
-/// only the five properties below, so those are all this carries. Event and batch
+/// only the properties below, so those are all this carries. Event and batch
 /// management belongs to the batch-assembly pipeline, which reads
-/// `eventBatches(calendarID:)` through `CalendarPersisting` instead.
+/// `eventBatches(calendarID:)` through `CalendarPersisting` instead. The vibe it points
+/// at is an id for the same reason — see `vibeId`.
 ///
 /// Not named `Calendar`: a type called `Calendar` in a module that also imports
 /// `Foundation` shadows `Foundation.Calendar` in every file that sees both, and
@@ -30,18 +31,31 @@ public struct PinCalendar: Identifiable, Hashable, Sendable {
     public var year: Int
     public var numberOfColumns: Int
     public var isArchived: Bool
+    /// The vibe this calendar is painted with, or `0` for none.
+    ///
+    /// A scalar id rather than a `PinVibe`, for the same reason this type carries no
+    /// event graph: the calendar list needs to know *which* vibe a row points at — to
+    /// draw its swatch and to keep the row's management fields saveable without
+    /// rewriting the vibe — not to hold the colors themselves. `VibePersisting` resolves
+    /// an id to a vibe when a screen actually needs the colors.
+    ///
+    /// `0` is the sentinel because `0` is also "not yet persisted" everywhere else in
+    /// this layer, so no real vibe can ever carry it.
+    public var vibeId: Int64
 
     public init(
         id: Int64 = 0,
         name: String,
         year: Int,
         numberOfColumns: Int,
-        isArchived: Bool = false
+        isArchived: Bool = false,
+        vibeId: Int64 = 0
     ) {
         self.id = id
         self.name = name
         self.year = year
         self.numberOfColumns = numberOfColumns
         self.isArchived = isArchived
+        self.vibeId = vibeId
     }
 }

@@ -12,9 +12,13 @@ import CorePersistence
 /// The concrete `CalendarPersisting`: the async read/write side of the storage edge.
 ///
 /// `CalendarPersisting` is declared in `CoreDomain` so the feature layer can depend on
-/// the abstraction. `CalendarCache` lives in `CorePersistence`, which must not depend
-/// on `CoreDomain` — the storage layer should not know the domain vocabulary exists.
-/// This is what joins them, and it is the only type that carries a `CalendarCache`.
+/// the abstraction. `CalendarCache` lives in `CorePersistence`; this is the type that joins
+/// the two for calendars, and it is the only one that carries a `CalendarCache`.
+///
+/// (`CorePersistence` does depend on `CoreDomain` — for the ports whose conformance is written
+/// against the `PP*` entities directly, which is `VibePersisting`. That does not change what
+/// *this* type is for: it is still the calendar-side bridge, and still the one place a feature
+/// package's vocabulary is translated to DTOs.)
 ///
 /// It holds a cache and does I/O; all conversion between the two vocabularies is
 /// delegated to an injected `EntityMappable`, which holds nothing. The split is

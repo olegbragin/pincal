@@ -8,7 +8,6 @@
 import Foundation
 import Observation
 import SwiftUI
-import DSKit
 
 /// The settings screen's model: a thin relay onto the shared store.
 ///
@@ -18,9 +17,13 @@ import DSKit
 /// it buys nothing and costs a second thing to be wrong. Relaying instead means this type holds no
 /// state at all, so it cannot disagree with what the app is rendering.
 ///
-/// The bindings exist because of that. `@Bindable` cannot help here: it needs *stored* observable
+/// The vibe half went with the static `PCVibe` picker — the persisted-vibe editor is a screen now,
+/// not a selection this model relays. The reasoning is unchanged; there is simply one setting here
+/// instead of two.
+///
+/// The binding exists because of that. `@Bindable` cannot help here: it needs *stored* observable
 /// properties, and it cannot be applied to `any SettingsPersisting` either, because `@Bindable`
-/// requires `Observable` and a protocol cannot be constrained to it. So the pickers are handed a
+/// requires `Observable` and a protocol cannot be constrained to it. So the picker is handed a
 /// `Binding` that reads and writes the store directly, which is also one hop shorter than binding to
 /// a mirror would have been.
 ///
@@ -34,12 +37,6 @@ final class SettingsViewModel {
     var theme: AppTheme {
         get { store.theme }
         set { store.theme = newValue }
-    }
-
-    /// The id of the vibe the user last chose, or the default vibe.
-    var vibeId: String {
-        get { store.vibeId }
-        set { store.vibeId = newValue }
     }
 
     private let store: any SettingsPersisting
@@ -62,11 +59,5 @@ final class SettingsViewModel {
     var themeBinding: Binding<AppTheme> {
         let store = store
         return Binding(get: { store.theme }, set: { store.theme = $0 })
-    }
-
-    /// The vibe picker, bound to the store.
-    var vibeBinding: Binding<String> {
-        let store = store
-        return Binding(get: { store.vibeId }, set: { store.vibeId = $0 })
     }
 }

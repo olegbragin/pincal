@@ -25,4 +25,7 @@
    <FileRef
       location = "group:Packages/SettingsFeature">
    </FileRef>
+   <FileRef
+      location = "group:Packages/VibeEditorFeature">
+   </FileRef>
 </Workspace>

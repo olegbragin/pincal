@@ -13,6 +13,13 @@ class PPCalendar: Entity {
     var year: Int = 0
     var numberOfColumns: Int = 0
     var isArchived: Bool = false
+    /// The vibe this calendar is painted with, or `0` for none.
+    ///
+    /// A scalar rather than a `ToMany<PPVibe>` relation: a calendar holds exactly one vibe,
+    /// so a relation could express "three vibes" and every reader would then have to pick
+    /// one. The scalar makes the single-assignment rule structural rather than enforced by
+    /// convention.
+    var vibeId: Int64 = 0
 
     // objectbox: backlink = "calendars"
     var events: ToMany<PPEvent> = nil
@@ -26,7 +33,8 @@ class PPCalendar: Entity {
         name: String,
         year: Int,
         numberOfColumns: Int,
-        isArchived: Bool = false
+        isArchived: Bool = false,
+        vibeId: Int64 = 0
     ) {
         if id > 0 {
             self.id = id
@@ -35,5 +43,6 @@ class PPCalendar: Entity {
         self.year = year
         self.numberOfColumns = numberOfColumns
         self.isArchived = isArchived
+        self.vibeId = vibeId
     }
 }

@@ -330,6 +330,58 @@ struct RootNavigationTests {
 
     // MARK: - Calendar Detail Tests
 
+    // MARK: - Vibe editor destination
+
+    @Test("Showing the vibe editor presents the detail column")
+    @MainActor
+    func showVibeEditorPresentsDetail() {
+        let nav = RootNavigation()
+
+        nav.showVibeEditor()
+
+        #expect(nav.isVibeEditorPresented)
+        #expect(nav.vibeEditorID == nil)
+        #expect(nav.preferredCompactColumn == .detail)
+    }
+
+    @Test("Showing the vibe editor for an existing row carries its id")
+    @MainActor
+    func showVibeEditorCarriesID() {
+        let nav = RootNavigation()
+
+        nav.showVibeEditor(vibeID: 7)
+
+        #expect(nav.isVibeEditorPresented)
+        #expect(nav.vibeEditorID == 7)
+    }
+
+    @Test("Closing the vibe editor leaves the calendar in the detail column")
+    @MainActor
+    func closeVibeEditorKeepsCalendar() {
+        let nav = RootNavigation()
+        nav.goTo(.calendar(42, toRoot: false))
+        nav.showVibeEditor()
+
+        nav.closeVibeEditor()
+
+        #expect(nav.isVibeEditorPresented == false)
+        #expect(nav.vibeEditorID == nil)
+        #expect(nav.detailCalendarID == 42)
+    }
+
+    @Test("Opening a calendar closes the vibe editor")
+    @MainActor
+    func openingCalendarClosesVibeEditor() {
+        let nav = RootNavigation()
+        nav.showVibeEditor()
+
+        nav.goTo(.calendar(42, toRoot: false))
+
+        #expect(nav.isVibeEditorPresented == false)
+        #expect(nav.vibeEditorID == nil)
+        #expect(nav.detailCalendarID == 42)
+    }
+
     @Test("goTo calendar sets detailCalendarID and preferredCompactColumn")
     @MainActor
     func goToCalendar() {

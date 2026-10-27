@@ -9,7 +9,12 @@ import SwiftUI
 
 /// The named color roles used across the app. A vibe provides a concrete color
 /// for each role.
-public enum PCColorRole: Hashable, Sendable {
+///
+/// `CaseIterable` because the persisted-vibe seeder has to visit every role: a role that
+/// existed in the static theme but was skipped on the way into storage would leave a stored
+/// vibe with a hole no screen could fill. The order is the declaration order, which is also
+/// the order `VibeColorRole` uses — the seeder maps one to the other by case, not by index.
+public enum PCColorRole: Hashable, Sendable, CaseIterable {
     case background
     case backgroundMain
     case backgroundDisabled

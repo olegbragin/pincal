@@ -30,6 +30,21 @@ public enum StorageError: Error, Equatable {
 
     /// A calendar referenced by id was not in storage. See `batchMissing` for why this throws.
     case calendarMissing(id: Int64)
+
+    /// A vibe referenced by a non-zero id was not in storage.
+    ///
+    /// Raised by `saveVibe` and by `assignVibe`, and both are the same contradiction the batch
+    /// case describes: the caller named a row it says exists, and writing the rest of the graph
+    /// around a row that is not there would either resurrect it with assumed content or point a
+    /// calendar at nothing.
+    case vibeMissing(id: Int64)
+
+    /// A vibe color referenced by a non-zero id was not in storage.
+    ///
+    /// Separate from `vibeMissing` because the two mean different things to whoever reads the
+    /// report: the vibe row is the thing the screen is named after, and a color is one of the
+    /// rows inside it. Both are recorded under the `.storage` subject — see `pcRecord()`.
+    case vibeColorMissing(id: Int64)
 }
 
 /// The only conformance this package makes on its own errors.
@@ -50,6 +65,27 @@ extension StorageError: PCError {
                 subject: .calendar(id: id),
                 operation: "storage.saveCalendar",
                 message: pcFallbackMessage
+            )
+        case let .vibeMissing(id):
+            // `.storage` rather than a new `.vibe(id:)` subject: the subject kind is stored as a
+            // string in `PPErrorEntry` and switched over in two screens in the app target, so a
+            // new case is a schema change to the diagnostics table rather than a detail of this
+            // one. Reporting a vibe id as `.calendar(id:)` would be worse than not naming it at
+            // all, because two unrelated failures would then appear to be about the same row.
+            //
+            // That leaves the message as the only field that can carry *which* vibe, so unlike
+            // the two cases above it is written rather than taken from `pcFallbackMessage`: a row
+            // saying `.storage` and "StorageError" would name neither the operation nor the row.
+            PCErrorRecord(
+                subject: .storage,
+                operation: "storage.saveVibe",
+                message: "A vibe referenced by id \(id) is missing."
+            )
+        case let .vibeColorMissing(id):
+            PCErrorRecord(
+                subject: .storage,
+                operation: "storage.saveVibe",
+                message: "A vibe color referenced by id \(id) is missing."
             )
         }
     }

@@ -75,6 +75,14 @@
     {
       "parallelizable" : true,
       "target" : {
+        "containerPath" : "container:Packages\/VibeEditorFeature",
+        "identifier" : "VibeEditorFeatureTests",
+        "name" : "VibeEditorFeatureTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
         "containerPath" : "container:Packages\/DSKit",
         "identifier" : "DSKitTests",
         "name" : "DSKitTests"

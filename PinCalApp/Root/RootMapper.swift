@@ -35,7 +35,12 @@ public nonisolated struct RootMapper: EntityMappable {
             name: dto.name,
             year: dto.year,
             numberOfColumns: dto.numberOfColumns,
-            isArchived: dto.isArchived
+            isArchived: dto.isArchived,
+            // Carried because the column is the only way a managed screen can tell which vibe
+            // a row wears. Leaving it at the default would make every calendar read as
+            // unassigned no matter what `assignVibe` wrote — the mapping is a boundary, not a
+            // filter, and a field dropped here is invisible above it.
+            vibeId: dto.vibeId
         )
     }
 

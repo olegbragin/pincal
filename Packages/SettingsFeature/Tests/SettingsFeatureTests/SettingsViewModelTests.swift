@@ -8,7 +8,6 @@
 import Foundation
 import SwiftUI
 import Testing
-import DSKit
 // `@testable` because `SettingsViewModel` is internal to the package — deliberately, so nothing
 // outside it can build a second holder over the shared store.
 @testable import SettingsFeature
@@ -59,24 +58,6 @@ struct SettingsViewModelTests {
         #expect(store.lastSelectedTheme == AppTheme.light.rawValue)
     }
 
-    @Test("reads the vibe id through to the store")
-    func readsVibe() {
-        let store = SettingsStoreStub(lastSelectedVibeId: PCVibe.default.id)
-
-        let vm = SettingsViewModel(store: store)
-
-        #expect(vm.vibeId == PCVibe.default.id)
-    }
-
-    @Test("writing the vibe id writes the store")
-    func writesVibe() {
-        let store = SettingsStoreStub()
-
-        SettingsViewModel(store: store).vibeId = "default"
-
-        #expect(store.lastSelectedVibeId == "default")
-    }
-
     /// The relay holds no state of its own, so it cannot fall out of step with the store.
     ///
     /// Worth pinning because the alternative shape — a holder with its own `theme` written through in
@@ -93,37 +74,31 @@ struct SettingsViewModelTests {
         #expect(vm.theme == .dark, "a write to the store must be visible through the model")
     }
 
-    /// The pickers cannot use `@Bindable`, so the model hands them bindings instead.
+    /// The picker cannot use `@Bindable`, so the model hands it a binding instead.
     ///
     /// `@Bindable` needs stored observable properties and cannot be applied to `any
-    /// SettingsPersisting` at all, so these are the only way a `Picker` can reach the store — which
-    /// makes them load-bearing rather than a convenience, and worth a test that they write.
+    /// SettingsPersisting` at all, so this is the only way a `Picker` can reach the store — which
+    /// makes it load-bearing rather than a convenience, and worth a test that it writes.
     @Test("the bindings write to the store")
     func bindingsWriteThrough() {
-        let store = SettingsStoreStub(lastSelectedVibeId: PCVibe.default.id)
+        let store = SettingsStoreStub()
         let vm = SettingsViewModel(store: store)
 
         vm.themeBinding.wrappedValue = .dark
-        vm.vibeBinding.wrappedValue = "default"
 
         #expect(store.lastSelectedTheme == AppTheme.dark.rawValue)
-        #expect(store.lastSelectedVibeId == "default")
     }
 
     @Test("the bindings read from the store")
     func bindingsReadThrough() {
-        let store = SettingsStoreStub(lastSelectedTheme: AppTheme.light.rawValue, lastSelectedVibeId: "default")
+        let store = SettingsStoreStub(lastSelectedTheme: AppTheme.light.rawValue)
         let vm = SettingsViewModel(store: store)
 
         #expect(vm.themeBinding.wrappedValue == .light)
-        #expect(vm.vibeBinding.wrappedValue == "default")
     }
 
-    /// The two settings are separate, and a write to one must not disturb the other.
-    ///
-    /// They share a store and nothing else, so this is the cheap guard against a relay being wired to
-    /// the wrong setting — which would look correct in every other test here, since each of them only
-    /// ever writes one of the two.
+    /// The theme is not the only setting in the store, and a write to it must not disturb the
+    /// others. The model no longer relays the vibe id, but the port still holds it for `RootView`.
     @Test("writing the theme leaves the vibe alone")
     func writingThemeLeavesVibeAlone() {
         let store = SettingsStoreStub(lastSelectedVibeId: "default")
@@ -132,6 +107,5 @@ struct SettingsViewModelTests {
         vm.theme = .dark
 
         #expect(store.lastSelectedVibeId == "default")
-        #expect(vm.vibeId == "default")
     }
 }

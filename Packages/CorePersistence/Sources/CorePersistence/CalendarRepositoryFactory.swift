@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import CoreDomain
 import ObjectBox
 
 public enum CalendarRepositoryFactory {
@@ -18,10 +19,23 @@ public enum CalendarRepositoryFactory {
     public struct Stack {
         public let repository: any CalendarRepository
         public let reporter: any PCErrorReporting
+        /// The same storage object, under the vibe port.
+        ///
+        /// A second property rather than a cast at the composition root: ObjectBox permits one
+        /// `Store` per directory, so the vibe side cannot be built independently — it is literally
+        /// the same `ObjectBoxCalendarStorage` instance. Naming it here is what keeps the app root
+        /// from having to know that a `CalendarRepository` happens to also be a `VibePersisting`,
+        /// which is a fact about this implementation rather than about the port.
+        public let vibeStore: any VibePersisting
 
-        public init(repository: any CalendarRepository, reporter: any PCErrorReporting) {
+        public init(
+            repository: any CalendarRepository,
+            reporter: any PCErrorReporting,
+            vibeStore: any VibePersisting
+        ) {
             self.repository = repository
             self.reporter = reporter
+            self.vibeStore = vibeStore
         }
     }
 
@@ -46,9 +60,11 @@ public enum CalendarRepositoryFactory {
         } else {
             store = try ObjectBoxFactory.makePersistentStore(directory: directory)
         }
+        let storage = ObjectBoxCalendarStorage(store: store)
         return Stack(
-            repository: ObjectBoxCalendarStorage(store: store),
-            reporter: ObjectBoxPCErrorReporter(store: store)
+            repository: storage,
+            reporter: ObjectBoxPCErrorReporter(store: store),
+            vibeStore: storage
         )
     }
 }
